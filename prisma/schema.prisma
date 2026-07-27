@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String      @id @default(cuid())
+  email          String      @unique
+  name           String?
+  avatarUrl      String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  chatLogs       ChatLog[]
+  routines       Routine[]
+  inspirations   Inspiration[]
+  emotionTags    EmotionTag[]
+  summaries      Summary[]
+}
+
+model ChatLog {
+  id             String      @id @default(cuid())
+  user           User        @relation(fields: [userId], references: [id])
+  userId         String
+  role           String
+  content        String
+  transcript     String?
+  audioUrl       String?
+  sentiment      String?
+  metadata       String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  emotionTags    EmotionTag[]
+  inspirations   Inspiration[]
+}
+
+model Routine {
+  id             String      @id @default(cuid())
+  user           User        @relation(fields: [userId], references: [id])
+  userId         String
+  title          String
+  description    String?
+  type           String      @default("DAILY")
+  source         String      @default("STATIC")
+  completed      Boolean     @default(false)
+  resourceLink   String?
+  priority       Int         @default(0)
+  slug           String      @unique
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model EmotionTag {
+  id             String      @id @default(cuid())
+  user           User        @relation(fields: [userId], references: [id])
+  userId         String
+  chatLog        ChatLog?    @relation(fields: [chatLogId], references: [id])
+  chatLogId      String?
+  label          String
+  intensity      Int         @default(50)
+  category       String?
+  createdAt      DateTime    @default(now())
+}
+
+model Inspiration {
+  id             String      @id @default(cuid())
+  user           User        @relation(fields: [userId], references: [id])
+  userId         String
+  chatLog        ChatLog?    @relation(fields: [chatLogId], references: [id])
+  chatLogId      String?
+  title          String
+  content        String
+  tags           String?
+  source         String?
+  archived       Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model Summary {
+  id             String      @id @default(cuid())
+  user           User        @relation(fields: [userId], references: [id])
+  userId         String
+  period         String
+  title          String
+  content        String
+  insights       String?
+  keywords       String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
