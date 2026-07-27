@@ -24,8 +24,8 @@ GitHub 只存代码，真正运行应用的是 Vercel。完整链路：推代码
 2. 把项目推送到 GitHub 仓库。
 3. 在 Vercel 导入该仓库，配置环境变量：
    - `DATABASE_URL`（必填）
-   - `ANTHROPIC_API_KEY`（可选，不配则用兜底回复）
-   - `OPENAI_API_KEY`（可选）
+   - `DEEPSEEK_API_KEY` 或 `ANTHROPIC_API_KEY`（可选，配任一个即可让 AI 真正回复；都不配则用兜底文案）
+   - `OPENAI_API_KEY`（可选，语音转文字）
 4. Deploy。构建时会自动 `prisma db push` 建表。
 5. 手机浏览器打开分配到的网址，即可安装使用。
 
